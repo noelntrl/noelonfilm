@@ -73,22 +73,22 @@
   <main>
     <section id="passion">
       <div class="row">
-        <div class="card"><video src="videos/pp1.mp4" poster="images/pp1-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="images/pp2-poster.jpg" src="videos/pp2.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="images/pp3-poster.jpg" src="videos/pp3.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="images/pp4-poster.jpg" src="videos/pp4.mp4" controls playsinline preload="none"></video></div>
-        <div class="card wide"><video poster="images/pp5-poster.jpg" src="videos/pp5.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/pp1.mp4" poster="/images/pp1-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/pp2-poster.jpg" src="/videos/pp2.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/pp3-poster.jpg" src="/videos/pp3.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/pp4-poster.jpg" src="/videos/pp4.mp4" controls playsinline preload="none"></video></div>
+        <div class="card wide"><video poster="/images/pp5-poster.jpg" src="/videos/pp5.mp4" controls playsinline preload="none"></video></div>
       </div>
     </section>
     <section id="performance"><p class="soon">Coming soon.</p></section>
     <section id="brand" class="active">
       <div class="row">
-        <div class="card"><video src="videos/bf1.mp4" poster="images/bf1-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="videos/bf4.mp4" poster="images/bf4-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="videos/bf5.mp4" poster="images/bf5-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="images/bf6-poster.jpg" src="videos/bf6.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="videos/bf3.mp4" poster="images/bf3-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="videos/bf2.mp4" poster="images/bf2-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf1.mp4" poster="/images/bf1-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf4.mp4" poster="/images/bf4-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf5.mp4" poster="/images/bf5-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/bf6-poster.jpg" src="/videos/bf6.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf3.mp4" poster="/images/bf3-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf2.mp4" poster="/images/bf2-poster.jpg" controls playsinline preload="none"></video></div>
       </div>
     </section>
   </main>
@@ -96,8 +96,14 @@
 <script>
   const buttons = document.querySelectorAll('nav button');
   const sections = document.querySelectorAll('section');
+  const tabs = ['performance', 'brand', 'passion'];
+  function currentTab() {
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    if (tabs.includes(seg)) return seg;
+    const h = location.hash.slice(1);
+    return tabs.includes(h) ? h : 'brand';
+  }
   function show(tab) {
-    if (!document.getElementById(tab)) tab = 'brand';
     buttons.forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
     sections.forEach(s => {
       const on = s.id === tab;
@@ -106,11 +112,12 @@
     });
   }
   buttons.forEach(b => b.addEventListener('click', () => {
-    history.replaceState(null, '', '#' + b.dataset.tab);
+    history.pushState(null, '', '/' + b.dataset.tab + '/');
     show(b.dataset.tab);
   }));
-  show(location.hash.slice(1) || 'brand');
-  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(currentTab());
+  addEventListener('popstate', () => show(currentTab()));
+  addEventListener('hashchange', () => show(currentTab()));
 </script>
 </body>
 </html>
