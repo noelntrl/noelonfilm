@@ -135,6 +135,21 @@
   show(currentTab());
   addEventListener('popstate', () => show(currentTab()));
   addEventListener('hashchange', () => show(currentTab()));
+  // Click the video itself to play / pause (the bottom control bar keeps working normally).
+  const CONTROLS_H = 56;
+  document.querySelectorAll('video').forEach(v => {
+    v.addEventListener('click', e => {
+      if (document.fullscreenElement === v) return;
+      const r = v.getBoundingClientRect();
+      if (e.clientY > r.bottom - CONTROLS_H) return;
+      e.stopPropagation();
+      e.preventDefault();
+      v.paused ? v.play() : v.pause();
+    }, true);
+    v.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
+    });
+  });
 </script>
 </body>
 </html>
