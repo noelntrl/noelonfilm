@@ -31,6 +31,12 @@
     letter-spacing: -0.06em;
     line-height: .9;
   }
+  .tagline { margin-top: clamp(14px, 2vw, 28px); font-weight: 500; font-size: clamp(16px, 2.1vw, 30px); letter-spacing: -0.03em; line-height: 1.15; opacity: .72; }
+  .navrow { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(20px, 3vw, 40px); }
+  .navrow nav { margin-top: 0; }
+  .socials { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+  .socials a { color: #fff; opacity: .45; text-decoration: none; font: 500 clamp(16px, 1.6vw, 22px)/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; transition: opacity .2s; }
+  .socials a:hover { opacity: 1; }
   nav { display: flex; gap: clamp(20px, 3vw, 44px); margin-top: clamp(20px, 3vw, 40px); }
   nav button {
     background: none; border: 0; outline: 0; box-shadow: none;
@@ -63,11 +69,18 @@
 <body>
   <header>
     <h1>noel.onfilm</h1>
-    <nav>
-      <button data-tab="performance">Performance Creative</button>
-      <button data-tab="brand" class="active">Brand Spec Films</button>
-      <button data-tab="passion">Passion Projects</button>
-    </nav>
+    <p class="tagline">AI Film. AI Images. AI Automations.</p>
+    <div class="navrow">
+      <nav>
+        <button data-tab="performance">Performance Creative</button>
+        <button data-tab="brand" class="active">Brand Spec Films</button>
+        <button data-tab="passion">Passion Projects</button>
+      </nav>
+      <div class="socials">
+        <a href="https://instagram.com/noel.onfilm" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
   </header>
 
   <main>
