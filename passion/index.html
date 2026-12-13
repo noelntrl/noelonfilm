@@ -33,7 +33,7 @@
   }
   .titlerow { display: flex; justify-content: flex-start; align-items: flex-end; align-items: last baseline; gap: clamp(12px, 1.8vw, 28px); }
   .tagline { margin: 0; font-weight: 500; font-size: clamp(14px, 1.5vw, 22px); letter-spacing: -0.02em; line-height: 1.35; opacity: .85; text-align: left; white-space: nowrap; }
-  @media (max-width: 700px) { .titlerow { flex-direction: column; gap: 6px; } .tagline br { display: none; } .tagline { white-space: normal; } }
+  @media (max-width: 700px) { .titlerow { flex-direction: column; align-items: flex-start; gap: 6px; } .tagline br { display: none; } .tagline { white-space: normal; } }
   .navrow { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(20px, 3vw, 40px); }
   .navrow nav { margin-top: 0; }
   .socials { display: flex; gap: clamp(16px, 2.2vw, 32px); }
@@ -72,7 +72,7 @@
   <header>
     <div class="titlerow">
       <h1>noel.onfilm</h1>
-      <p class="tagline">AI Film.<br>AI Images.<br>AI Automations.</p>
+      <p class="tagline">AI Film. <br>AI Images. <br>AI Automations.</p>
     </div>
     <div class="navrow">
       <nav>
@@ -137,8 +137,9 @@
   addEventListener('hashchange', () => show(currentTab()));
   // Click the video itself to play / pause (the bottom control bar keeps working normally).
   const CONTROLS_H = 56;
+  const mouseDevice = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('video').forEach(v => {
-    v.addEventListener('click', e => {
+    if (mouseDevice) v.addEventListener('click', e => {
       if (document.fullscreenElement === v) return;
       const r = v.getBoundingClientRect();
       if (e.clientY > r.bottom - CONTROLS_H) return;
