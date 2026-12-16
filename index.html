@@ -62,12 +62,12 @@
   }
   .card { border-radius: 14px; overflow: hidden; background: #000; }
   .card video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; display: block; }
-  .row.vertical { grid-template-columns: repeat(4, 1fr); max-width: 1600px; }
+  .row.vertical { grid-template-columns: repeat(4, 1fr); max-width: 1600px; margin: 0 auto; align-items: end; }
   @media (max-width: 1000px) { .row.vertical { grid-template-columns: 1fr 1fr; } }
   .card img { width: 100%; height: auto; display: block; }
   .row.vertical .card video { aspect-ratio: 9 / 16; }
-  .note { padding: 0 clamp(24px, 4vw, 56px); margin-bottom: 16px; opacity: .45; font-size: 15px; letter-spacing: -0.01em; }
-  figcaption { margin-top: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
+  .note { padding: 0 clamp(24px, 4vw, 56px); max-width: 1600px; margin: 24px auto 0; opacity: .45; font-size: 15px; letter-spacing: -0.01em; }
+  figcaption { margin-bottom: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
   .card.wide { grid-column: 1 / -1; }
   .card.wide video { aspect-ratio: 1280 / 536; }
   @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } }
@@ -103,17 +103,17 @@
       </div>
     </section>
     <section id="performance">
-      <p class="note">Spec work. Not commissioned by the brand.</p>
       <div class="row vertical">
-        <figure><div class="card"><video src="/videos/performance/seed-ugc1.mp4" poster="/images/performance/seed-ugc1-poster.jpg" controls playsinline preload="none"></video></div><figcaption>AI UGC 1</figcaption></figure>
-        <figure><div class="card"><video src="/videos/performance/seed-ugc2.mp4" poster="/images/performance/seed-ugc2-poster.jpg" controls playsinline preload="none"></video></div><figcaption>AI UGC 2</figcaption></figure>
-        <figure><div class="card"><video src="/videos/performance/seed-vsl.mp4" poster="/images/performance/seed-vsl-poster.jpg" controls playsinline preload="none"></video></div><figcaption>VSL 1</figcaption></figure>
-        <figure><div class="card"><video src="/videos/performance/seed-vsl2.mp4" poster="/images/performance/seed-vsl2-poster.jpg" controls playsinline preload="none"></video></div><figcaption>VSL 2</figcaption></figure>
-        <figure><div class="card"><video src="/videos/performance/seed-drama.mp4" poster="/images/performance/seed-drama-poster.jpg" controls playsinline preload="none"></video></div><figcaption>AI Drama Ad</figcaption></figure>
-        <figure><div class="card"><video src="/videos/performance/seed-clay.mp4" poster="/images/performance/seed-clay-poster.jpg" controls playsinline preload="none"></video></div><figcaption>AI Animation Ad</figcaption></figure>
+        <figure><figcaption>AI UGC 1</figcaption><div class="card"><video src="/videos/performance/seed-ugc1.mp4" poster="/images/performance/seed-ugc1-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI UGC 2</figcaption><div class="card"><video src="/videos/performance/seed-ugc2.mp4" poster="/images/performance/seed-ugc2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>VSL 1</figcaption><div class="card"><video src="/videos/performance/seed-vsl.mp4" poster="/images/performance/seed-vsl-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>VSL 2</figcaption><div class="card"><video src="/videos/performance/seed-vsl2.mp4" poster="/images/performance/seed-vsl2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Drama Ad</figcaption><div class="card"><video src="/videos/performance/seed-drama.mp4" poster="/images/performance/seed-drama-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Animation Ad</figcaption><div class="card"><video src="/videos/performance/seed-clay.mp4" poster="/images/performance/seed-clay-poster.jpg" controls playsinline preload="none"></video></div></figure>
         <div class="card"><img src="/images/performance/seed-multivitamin.jpg" alt="Seed DS-01 static ad: your multivitamin doesn’t cover your gut" width="1080" height="1920" loading="lazy"></div>
         <div class="card"><img src="/images/performance/seed-strains.jpg" alt="Seed DS-01 static ad: 24 probiotic strains in one capsule" width="1080" height="1920" loading="lazy"></div>
       </div>
+      <p class="note">Spec work. Not commissioned by the brand.</p>
     </section>
     <section id="brand" class="active">
       <div class="row">
