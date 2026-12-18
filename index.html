@@ -39,7 +39,7 @@
   .socials { display: flex; gap: clamp(16px, 2.2vw, 32px); }
   .socials a { color: #fff; opacity: .45; text-decoration: none; font: 500 clamp(16px, 1.6vw, 22px)/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; transition: opacity .2s; }
   .socials a:hover { opacity: 1; }
-  nav { display: flex; gap: clamp(20px, 3vw, 44px); margin-top: clamp(20px, 3vw, 40px); }
+  nav { display: flex; flex-wrap: wrap; gap: 16px clamp(20px, 3vw, 44px); margin-top: clamp(20px, 3vw, 40px); }
   nav button {
     background: none; border: 0; outline: 0; box-shadow: none;
     color: #fff; opacity: .45;
@@ -84,6 +84,7 @@
         <button data-tab="performance">Performance Creative</button>
         <button data-tab="brand" class="active">Brand Spec Films</button>
         <button data-tab="passion">Passion Projects</button>
+        <button data-tab="automations">Automations</button>
       </nav>
       <div class="socials">
         <a href="https://instagram.com/noel.onfilm" target="_blank" rel="noopener">Instagram</a>
@@ -101,6 +102,9 @@
         <div class="card"><video poster="/images/pp4-poster.jpg" src="/videos/pp4.mp4" controls playsinline preload="none"></video></div>
         <div class="card wide"><video poster="/images/pp5-poster.jpg" src="/videos/pp5.mp4" controls playsinline preload="none"></video></div>
       </div>
+    </section>
+    <section id="automations">
+      <p class="note">Coming soon.</p>
     </section>
     <section id="performance">
       <div class="row vertical">
@@ -131,7 +135,7 @@
 <script>
   const buttons = document.querySelectorAll('nav button');
   const sections = document.querySelectorAll('section');
-  const tabs = ['performance', 'brand', 'passion'];
+  const tabs = ['performance', 'brand', 'passion', 'automations'];
   function currentTab() {
     const seg = location.pathname.split('/').filter(Boolean)[0];
     if (tabs.includes(seg)) return seg;

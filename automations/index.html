@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noel.onfilm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  /* subtle grain like the reference */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  header { padding: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0; }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(56px, 15vw, 240px);
+    letter-spacing: -0.06em;
+    line-height: .9;
+  }
+  .titlerow { display: flex; justify-content: flex-start; align-items: flex-end; align-items: last baseline; gap: clamp(12px, 1.8vw, 28px); }
+  .tagline { margin: 0; font-weight: 500; font-size: clamp(14px, 1.5vw, 22px); letter-spacing: -0.02em; line-height: 1.35; opacity: .85; text-align: left; white-space: nowrap; }
+  @media (max-width: 700px) { .titlerow { flex-direction: column; align-items: flex-start; gap: 6px; } .tagline br { display: none; } .tagline { white-space: normal; } }
+  .navrow { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(20px, 3vw, 40px); }
+  .navrow nav { margin-top: 0; }
+  .socials { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+  .socials a { color: #fff; opacity: .45; text-decoration: none; font: 500 clamp(16px, 1.6vw, 22px)/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; transition: opacity .2s; }
+  .socials a:hover { opacity: 1; }
+  nav { display: flex; flex-wrap: wrap; gap: 16px clamp(20px, 3vw, 44px); margin-top: clamp(20px, 3vw, 40px); }
+  nav button {
+    background: none; border: 0; outline: 0; box-shadow: none;
+    color: #fff; opacity: .45;
+    font: 500 clamp(16px, 1.6vw, 22px)/1 "Inter Tight", sans-serif;
+    letter-spacing: -0.02em;
+    cursor: pointer; padding: 0;
+    transition: opacity .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  nav button:hover, nav button.active { opacity: 1; }
+  nav button:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+
+  main { flex: 1; display: flex; align-items: flex-start; padding: clamp(24px,3vw,48px) 0 clamp(48px,6vw,96px); }
+  section { display: none; width: 100%; }
+  section.active { display: block; }
+
+  .row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    padding: 0 clamp(24px, 4vw, 56px);
+  }
+  .card { border-radius: 14px; overflow: hidden; background: #000; }
+  .card video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; display: block; }
+  .row.vertical { grid-template-columns: repeat(4, 1fr); max-width: 1600px; margin: 0 auto; align-items: end; }
+  @media (max-width: 1000px) { .row.vertical { grid-template-columns: 1fr 1fr; } }
+  .card img { width: 100%; height: auto; display: block; }
+  .row.vertical .card video { aspect-ratio: 9 / 16; }
+  .note { padding: 0 clamp(24px, 4vw, 56px); max-width: 1600px; margin: 24px auto 0; opacity: .45; font-size: 15px; letter-spacing: -0.01em; }
+  figcaption { margin-bottom: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide video { aspect-ratio: 1280 / 536; }
+  @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="titlerow">
+      <h1>noel.onfilm</h1>
+      <p class="tagline">Film. <br>Images. <br>Automations.</p>
+    </div>
+    <div class="navrow">
+      <nav>
+        <button data-tab="performance">Performance Creative</button>
+        <button data-tab="brand" class="active">Brand Spec Films</button>
+        <button data-tab="passion">Passion Projects</button>
+        <button data-tab="automations">Automations</button>
+      </nav>
+      <div class="socials">
+        <a href="https://instagram.com/noel.onfilm" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="passion">
+      <div class="row">
+        <div class="card"><video src="/videos/pp1.mp4" poster="/images/pp1-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/pp2-poster.jpg" src="/videos/pp2.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/pp3-poster.jpg" src="/videos/pp3.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/pp4-poster.jpg" src="/videos/pp4.mp4" controls playsinline preload="none"></video></div>
+        <div class="card wide"><video poster="/images/pp5-poster.jpg" src="/videos/pp5.mp4" controls playsinline preload="none"></video></div>
+      </div>
+    </section>
+    <section id="automations">
+      <p class="note">Coming soon.</p>
+    </section>
+    <section id="performance">
+      <div class="row vertical">
+        <figure><figcaption>AI UGC 1</figcaption><div class="card"><video src="/videos/performance/seed-ugc1.mp4" poster="/images/performance/seed-ugc1-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI UGC 2</figcaption><div class="card"><video src="/videos/performance/seed-ugc2.mp4" poster="/images/performance/seed-ugc2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>VSL 1</figcaption><div class="card"><video src="/videos/performance/seed-vsl.mp4" poster="/images/performance/seed-vsl-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>VSL 2</figcaption><div class="card"><video src="/videos/performance/seed-vsl2.mp4" poster="/images/performance/seed-vsl2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Drama Ad</figcaption><div class="card"><video src="/videos/performance/seed-drama.mp4" poster="/images/performance/seed-drama-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Animation Ad</figcaption><div class="card"><video src="/videos/performance/seed-clay.mp4" poster="/images/performance/seed-clay-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <div class="card"><img src="/images/performance/seed-multivitamin.jpg" alt="Seed DS-01 static ad: your multivitamin doesn’t cover your gut" width="1080" height="1920" loading="lazy"></div>
+        <div class="card"><img src="/images/performance/seed-strains.jpg" alt="Seed DS-01 static ad: 24 probiotic strains in one capsule" width="1080" height="1920" loading="lazy"></div>
+      </div>
+      <p class="note">Spec work. Not commissioned by the brand.</p>
+    </section>
+    <section id="brand" class="active">
+      <div class="row">
+        <div class="card"><video src="/videos/bf1.mp4" poster="/images/bf1-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf4.mp4" poster="/images/bf4-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf5.mp4" poster="/images/bf5-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf7.mp4" poster="/images/bf7-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video poster="/images/bf6-poster.jpg" src="/videos/bf6.mp4" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf3.mp4" poster="/images/bf3-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf2.mp4" poster="/images/bf2-poster.jpg" controls playsinline preload="none"></video></div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const buttons = document.querySelectorAll('nav button');
+  const sections = document.querySelectorAll('section');
+  const tabs = ['performance', 'brand', 'passion', 'automations'];
+  function currentTab() {
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    if (tabs.includes(seg)) return seg;
+    const h = location.hash.slice(1);
+    return tabs.includes(h) ? h : 'brand';
+  }
+  function show(tab) {
+    buttons.forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+    sections.forEach(s => {
+      const on = s.id === tab;
+      s.classList.toggle('active', on);
+      if (!on) s.querySelectorAll('video').forEach(v => v.pause());
+    });
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    history.pushState(null, '', '/' + b.dataset.tab + '/');
+    show(b.dataset.tab);
+  }));
+  show(currentTab());
+  addEventListener('popstate', () => show(currentTab()));
+  addEventListener('hashchange', () => show(currentTab()));
+  // Click the video itself to play / pause (the bottom control bar keeps working normally).
+  const CONTROLS_H = 56;
+  const mouseDevice = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('video').forEach(v => {
+    if (mouseDevice) v.addEventListener('click', e => {
+      if (document.fullscreenElement === v) return;
+      const r = v.getBoundingClientRect();
+      if (e.clientY > r.bottom - CONTROLS_H) return;
+      e.stopPropagation();
+      e.preventDefault();
+      v.paused ? v.play() : v.pause();
+    }, true);
+    v.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
+    });
+  });
+</script>
+</body>
+</html>
