@@ -70,7 +70,8 @@
   figcaption { margin-bottom: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
   .card.wide { grid-column: 1 / -1; }
   .card.wide video { aspect-ratio: 1280 / 536; }
-  @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } }
+  .card.solo { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+  @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } .card.solo { width: 100%; } }
 </style>
 </head>
 <body>
@@ -101,6 +102,7 @@
         <div class="card"><video poster="/images/pp3-poster.jpg" src="/videos/pp3.mp4" controls playsinline preload="none"></video></div>
         <div class="card"><video poster="/images/pp4-poster.jpg" src="/videos/pp4.mp4" controls playsinline preload="none"></video></div>
         <div class="card wide"><video poster="/images/pp5-poster.jpg" src="/videos/pp5.mp4" controls playsinline preload="none"></video></div>
+        <div class="card solo"><video src="/videos/pp6.mp4" poster="/images/pp6-poster.jpg" controls playsinline preload="none"></video></div>
       </div>
     </section>
     <section id="automations">
