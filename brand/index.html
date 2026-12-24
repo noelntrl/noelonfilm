@@ -86,7 +86,7 @@
   <header>
     <div class="titlerow">
       <h1>noel.onfilm</h1>
-      <p class="tagline">Film. <br>Images.</p>
+      <p class="tagline">Film. <br>Images. <br>Automations.</p>
     </div>
     <div class="navrow">
       <a class="home" href="/" aria-label="Home">
@@ -95,6 +95,8 @@
       <nav>
         <!-- /performance/ is unlisted on purpose: no menu button, reachable by direct link only -->
         <button data-tab="brand" class="active">Brand Spec Films</button>
+        <button data-tab="real-estate">Real Estate</button>
+        <button data-tab="automations">Automations</button>
         <button data-tab="passion">Passion Projects</button>
       </nav>
       <div class="socials">
@@ -114,6 +116,12 @@
         <div class="card"><video poster="/images/pp5-poster.jpg" src="/videos/pp5.mp4" controls playsinline preload="none"></video></div>
         <div class="card"><video src="/videos/pp6.mp4" poster="/images/pp6-poster.jpg" controls playsinline preload="none"></video></div>
       </div>
+    </section>
+    <section id="real-estate">
+      <p class="note">Coming soon.</p>
+    </section>
+    <section id="automations">
+      <p class="note">Coming soon.</p>
     </section>
     <section id="performance">
       <div class="row vertical">
@@ -144,7 +152,7 @@
 <script>
   const buttons = document.querySelectorAll('nav button');
   const sections = document.querySelectorAll('section');
-  const tabs = ['performance', 'brand', 'passion'];
+  const tabs = ['performance', 'brand', 'real-estate', 'automations', 'passion'];
   function currentTab() {
     const seg = location.pathname.split('/').filter(Boolean)[0];
     if (tabs.includes(seg)) return seg;
