@@ -64,12 +64,13 @@
   .card video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; display: block; }
   .row.vertical { grid-template-columns: repeat(4, 1fr); max-width: 1600px; margin: 0 auto; align-items: end; }
   @media (max-width: 1000px) { .row.vertical { grid-template-columns: 1fr 1fr; } }
+  .row.vertical + .row.vertical { margin-top: 40px; }
   .card img { width: 100%; height: auto; display: block; }
   .row.vertical .card video { aspect-ratio: 9 / 16; }
   .note { padding: 0 clamp(24px, 4vw, 56px); max-width: 1600px; margin: 24px auto 0; opacity: .45; font-size: 15px; letter-spacing: -0.01em; }
   figcaption { margin-bottom: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
   @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } }
-  /* /performance/ is a standalone page: home icon + socials only */
+  /* /adcreatives/ is a standalone page: home icon + socials only */
   .home { display: none; color: #fff; opacity: .65; transition: opacity .2s; }
   .home:hover, .home:focus-visible { opacity: 1; }
   .home svg { display: block; width: 28px; height: 28px; }
@@ -78,8 +79,8 @@
   .solo .navrow { margin-top: 0; align-items: center; }
 </style>
 <script>
-  // Set before first paint so the big title never flashes on /performance/.
-  if (/^\/performance(\/|$)/.test(location.pathname)) document.documentElement.classList.add('solo');
+  // Set before first paint so the big title never flashes on /adcreatives/.
+  if (/^\/adcreatives(\/|$)/.test(location.pathname)) document.documentElement.classList.add('solo');
 </script>
 </head>
 <body>
@@ -93,7 +94,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
       </a>
       <nav>
-        <!-- /performance/ is unlisted on purpose: no menu button, reachable by direct link only -->
+        <!-- /adcreatives/ is unlisted on purpose: no menu button, reachable by direct link only -->
         <button data-tab="brand" class="active">Brand Spec Films</button>
         <button data-tab="real-estate">Real Estate</button>
         <button data-tab="automations">Automations</button>
@@ -123,18 +124,27 @@
     <section id="automations">
       <p class="note">Coming soon.</p>
     </section>
-    <section id="performance">
+    <section id="adcreatives">
       <div class="row vertical">
-        <figure><figcaption>AI UGC 1</figcaption><div class="card"><video src="/videos/performance/seed-aigc1.mp4" poster="/images/performance/seed-aigc1-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 2</figcaption><div class="card"><video src="/videos/performance/seed-aigc2.mp4" poster="/images/performance/seed-aigc2-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>VSL 1</figcaption><div class="card"><video src="/videos/performance/seed-vsl.mp4" poster="/images/performance/seed-vsl-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>VSL 2</figcaption><div class="card"><video src="/videos/performance/seed-vsl2.mp4" poster="/images/performance/seed-vsl2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 1</figcaption><div class="card"><video src="/videos/performance/seed-aigc1.mp4" poster="/images/performance/seed-aigc1-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 2</figcaption><div class="card"><video src="/videos/performance/seed-aigc2.mp4" poster="/images/performance/seed-aigc2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 3</figcaption><div class="card"><video src="/videos/performance/chomchom.mp4" poster="/images/performance/chomchom-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 4</figcaption><div class="card"><video src="/videos/performance/duolingo.mp4" poster="/images/performance/duolingo-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 5</figcaption><div class="card"><video src="/videos/performance/osprey.mp4" poster="/images/performance/osprey-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 6</figcaption><div class="card"><video src="/videos/performance/starbucks.mp4" poster="/images/performance/starbucks-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>AI Talking Head 7</figcaption><div class="card"><video src="/videos/performance/uniqlo.mp4" poster="/images/performance/uniqlo-poster.jpg" controls playsinline preload="none"></video></div></figure>
+      </div>
+      <div class="row vertical">
         <figure><figcaption>AI Drama Ad</figcaption><div class="card"><video src="/videos/performance/seed-drama.mp4" poster="/images/performance/seed-drama-poster.jpg" controls playsinline preload="none"></video></div></figure>
         <figure><figcaption>AI Animation Ad</figcaption><div class="card"><video src="/videos/performance/seed-clay.mp4" poster="/images/performance/seed-clay-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>VSL 1</figcaption><div class="card"><video src="/videos/performance/seed-vsl.mp4" poster="/images/performance/seed-vsl-poster.jpg" controls playsinline preload="none"></video></div></figure>
+        <figure><figcaption>VSL 2</figcaption><div class="card"><video src="/videos/performance/seed-vsl2.mp4" poster="/images/performance/seed-vsl2-poster.jpg" controls playsinline preload="none"></video></div></figure>
+      </div>
+      <div class="row vertical">
         <div class="card"><img src="/images/performance/seed-multivitamin.jpg" alt="Seed DS-01 static ad: your multivitamin doesn’t cover your gut" width="1080" height="1920" loading="lazy"></div>
         <div class="card"><img src="/images/performance/seed-strains.jpg" alt="Seed DS-01 static ad: 24 probiotic strains in one capsule" width="1080" height="1920" loading="lazy"></div>
       </div>
-      <p class="note">Spec work. Not commissioned by the brand.</p>
+      <p class="note">Spec work. Not commissioned by the brands.</p>
     </section>
     <section id="brand" class="active">
       <div class="row">
@@ -152,7 +162,7 @@
 <script>
   const buttons = document.querySelectorAll('nav button');
   const sections = document.querySelectorAll('section');
-  const tabs = ['performance', 'brand', 'real-estate', 'automations', 'passion'];
+  const tabs = ['adcreatives', 'brand', 'real-estate', 'automations', 'passion'];
   function currentTab() {
     const seg = location.pathname.split('/').filter(Boolean)[0];
     if (tabs.includes(seg)) return seg;
@@ -160,7 +170,7 @@
     return tabs.includes(h) ? h : 'brand';
   }
   function show(tab) {
-    document.documentElement.classList.toggle('solo', tab === 'performance');
+    document.documentElement.classList.toggle('solo', tab === 'adcreatives');
     buttons.forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
     sections.forEach(s => {
       const on = s.id === tab;
