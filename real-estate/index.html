@@ -70,6 +70,7 @@
   .note { padding: 0 clamp(24px, 4vw, 56px); max-width: 1600px; margin: 24px auto 0; opacity: .45; font-size: 15px; letter-spacing: -0.01em; }
   figcaption { margin-bottom: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
   @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } }
+  @media (min-width: 701px) { #brand .row { grid-template-columns: repeat(3, 1fr); } }
   /* /adcreatives/ is a standalone page: home icon + socials only */
   .home { display: none; color: #fff; opacity: .65; transition: opacity .2s; }
   .home:hover, .home:focus-visible { opacity: 1; }
@@ -95,7 +96,7 @@
       </a>
       <nav>
         <!-- /adcreatives/ is unlisted on purpose: no menu button, reachable by direct link only -->
-        <button data-tab="brand" class="active">Brand Spec Films</button>
+        <button data-tab="brand" class="active">Spec Brand Films</button>
         <button data-tab="real-estate">Real Estate</button>
         <button data-tab="automations">Automations</button>
         <button data-tab="passion">Passion Projects</button>
@@ -153,6 +154,7 @@
         <div class="card"><video src="/videos/bf1.mp4" poster="/images/bf1-poster.jpg" controls playsinline preload="none"></video></div>
         <div class="card"><video src="/videos/bf4.mp4" poster="/images/bf4-poster.jpg" controls playsinline preload="none"></video></div>
         <div class="card"><video src="/videos/bf5.mp4" poster="/images/bf5-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="card"><video src="/videos/bf9.mp4" poster="/images/bf9-poster.jpg" controls playsinline preload="none"></video></div>
         <div class="card"><video src="/videos/bf7.mp4" poster="/images/bf7-poster.jpg" controls playsinline preload="none"></video></div>
         <div class="card"><video src="/videos/bf8.mp4" poster="/images/bf8-poster.jpg" controls playsinline preload="none"></video></div>
         <div class="card"><video src="/videos/bf3.mp4" poster="/images/bf3-poster.jpg" controls playsinline preload="none"></video></div>
