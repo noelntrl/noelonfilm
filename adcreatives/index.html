@@ -78,6 +78,14 @@
   .solo .titlerow, .solo .navrow nav { display: none; }
   .solo .home { display: block; padding: 8px; margin: -8px; }
   .solo .navrow { margin-top: 0; align-items: center; }
+  .adhead { display: none; margin-top: clamp(20px, 2.4vw, 32px); }
+  .solo .adhead { display: block; }
+  .adhead h2 { font-weight: 600; font-size: clamp(22px, 2.3vw, 32px); letter-spacing: -0.04em; line-height: 1.15; text-wrap: balance; }
+  .adhead p { margin-top: 6px; font-weight: 500; font-size: clamp(15px, 1.2vw, 17px); letter-spacing: -0.015em; line-height: 1.4; opacity: .65; }
+  /* AI UGC: 9 ads as 5 + 4 on desktop, 3 x 3 on tablet, one column on phones */
+  .row.vertical.five { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 1000px) { .row.vertical.five { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px) { .row.vertical.five { grid-template-columns: 1fr; } }
 </style>
 <script>
   // Set before first paint so the big title never flashes on /adcreatives/.
@@ -106,6 +114,10 @@
         <a href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+    <div class="adhead">
+      <h2>Direct response creative for brands and agencies.</h2>
+      <p>UGC, VSLs, animation and statics, made with a hybrid AI workflow.</p>
+    </div>
   </header>
 
   <main>
@@ -128,7 +140,7 @@
       <p class="note">Coming soon.</p>
     </section>
     <section id="adcreatives">
-      <div class="row vertical">
+      <div class="row vertical five">
         <figure><figcaption>AI UGC 1 (SaaS)</figcaption><div class="card"><video src="/videos/performance/ugc-wisprflow.mp4" poster="/images/performance/ugc-wisprflow-poster.jpg" controls playsinline preload="none"></video></div></figure>
         <figure><figcaption>AI UGC 2 (Product)</figcaption><div class="card"><video src="/videos/performance/ugc-osprey.mp4" poster="/images/performance/ugc-osprey-poster.jpg" controls playsinline preload="none"></video></div></figure>
         <figure><figcaption>AI UGC 3 (Supplement)</figcaption><div class="card"><video src="/videos/performance/ugc-seed.mp4" poster="/images/performance/ugc-seed-poster.jpg" controls playsinline preload="none"></video></div></figure>
