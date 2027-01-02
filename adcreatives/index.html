@@ -3,223 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>noel.onfilm</title>
+<title>Direct response ads | noel.onfilm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
 <style>
+  /*
+    The page is built around the thing media buyers judge first: the opening line.
+    --bg / --ink follow whichever brand is playing. Everything below the hero stays plain white.
+  */
+  :root {
+    --bg: #dccde8;
+    --ink: #17141a;
+    --gutter: clamp(20px, 2.8vw, 44px);
+    --body: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
+    --hook: "Special Gothic Condensed One", "Arial Narrow", sans-serif;
+    --wide: "Special Gothic Expanded One", "Arial Black", sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
-  body {
-    background: #0a0a0a;
-    color: #fff;
-    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-  }
-  /* subtle grain like the reference */
-  body::before {
-    content: "";
-    position: fixed; inset: 0; pointer-events: none; opacity: .06;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-  header { padding: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0; }
-  h1 {
-    font-weight: 700;
-    font-size: clamp(56px, 15vw, 240px);
-    letter-spacing: -0.06em;
-    line-height: .9;
-  }
-  .titlerow { display: flex; justify-content: flex-start; align-items: flex-end; align-items: last baseline; gap: clamp(12px, 1.8vw, 28px); }
-  .tagline { margin: 0; font-weight: 500; font-size: clamp(14px, 1.5vw, 22px); letter-spacing: -0.02em; line-height: 1.35; opacity: .85; text-align: left; white-space: nowrap; }
-  @media (max-width: 700px) { .titlerow { flex-direction: column; align-items: flex-start; gap: 6px; } .tagline br { display: none; } .tagline { white-space: normal; } }
-  .navrow { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(20px, 3vw, 40px); }
-  .navrow nav { margin-top: 0; }
-  .socials { display: flex; gap: clamp(16px, 2.2vw, 32px); }
-  .socials a { color: #fff; opacity: .45; text-decoration: none; font: 500 clamp(16px, 1.6vw, 22px)/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; transition: opacity .2s; }
-  .socials a:hover { opacity: 1; }
-  nav { display: flex; flex-wrap: wrap; gap: 16px clamp(20px, 3vw, 44px); margin-top: clamp(20px, 3vw, 40px); }
-  nav button {
-    background: none; border: 0; outline: 0; box-shadow: none;
-    color: #fff; opacity: .45;
-    font: 500 clamp(16px, 1.6vw, 22px)/1 "Inter Tight", sans-serif;
-    letter-spacing: -0.02em;
-    cursor: pointer; padding: 0;
-    transition: opacity .2s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  nav button:hover, nav button.active { opacity: 1; }
-  nav button:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  body { background: #fff; color: #000; font: 400 17px/1.45 var(--body); overflow-x: hidden; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  img, video { display: block; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-  main { flex: 1; display: flex; align-items: flex-start; padding: clamp(24px,3vw,48px) 0 clamp(48px,6vw,96px); }
-  section { display: none; width: 100%; }
-  section.active { display: block; }
-
-  .row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-    padding: 0 clamp(24px, 4vw, 56px);
+  /* Hero */
+  .hero {
+    background: var(--bg); color: var(--ink);
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    padding: 0 var(--gutter) var(--gutter);
+    transition: background-color .5s ease, color .5s ease;
   }
-  .card { border-radius: 14px; overflow: hidden; background: #000; }
-  .card video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; display: block; }
-  .row.vertical { grid-template-columns: repeat(4, 1fr); max-width: 1600px; margin: 0 auto; align-items: end; }
-  @media (max-width: 1000px) { .row.vertical { grid-template-columns: 1fr 1fr; } }
-  .row.vertical + .row.vertical { margin-top: 40px; }
-  .card img { width: 100%; height: auto; display: block; }
-  .row.vertical .card video { aspect-ratio: 9 / 16; }
-  .note { padding: 0 clamp(24px, 4vw, 56px); max-width: 1600px; margin: 24px auto 0; opacity: .45; font-size: 15px; letter-spacing: -0.01em; }
-  figcaption { margin-bottom: 10px; opacity: .65; font-size: 15px; letter-spacing: -0.01em; }
-  @media (max-width: 700px) { .row, .row.vertical { grid-template-columns: 1fr; } }
-  @media (min-width: 701px) { #brand .row { grid-template-columns: repeat(3, 1fr); } }
-  /* /adcreatives/ is a standalone page: home icon + socials only */
-  .home { display: none; color: #fff; opacity: .65; transition: opacity .2s; }
-  .home:hover, .home:focus-visible { opacity: 1; }
-  .home svg { display: block; width: 28px; height: 28px; }
-  .solo .titlerow, .solo .navrow nav { display: none; }
-  .solo .home { display: block; padding: 8px; margin: -8px; }
-  .solo .navrow { margin-top: 0; align-items: center; }
-  .adhead { display: none; margin-top: clamp(20px, 2.4vw, 32px); }
-  .solo .adhead { display: block; }
-  .adhead h2 { font-weight: 600; font-size: clamp(22px, 2.3vw, 32px); letter-spacing: -0.04em; line-height: 1.15; text-wrap: balance; }
-  .adhead p { margin-top: 6px; font-weight: 500; font-size: clamp(15px, 1.2vw, 17px); letter-spacing: -0.015em; line-height: 1.4; opacity: .65; }
-  /* AI UGC: 9 ads as 5 + 4 on desktop, 3 x 3 on tablet, one column on phones */
-  .row.vertical.five { grid-template-columns: repeat(5, 1fr); }
-  @media (max-width: 1000px) { .row.vertical.five { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 700px) { .row.vertical.five { grid-template-columns: 1fr; } }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-weight: 500; }
+  .bar a { text-decoration: none; }
+  .bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bar .links { display: flex; gap: 24px; }
+
+  .stagegrid {
+    flex: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(32px, 4vw, 72px); align-items: end;
+  }
+  .pitch { align-self: center; }
+  h1 { font: 400 clamp(30px, min(3.8vw, 8svh), 72px)/1.06 var(--wide); letter-spacing: -.01em; text-wrap: balance; }
+  .lede { margin-top: 20px; font-size: clamp(18px, 1.5vw, 24px); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; font-size: 18px; }
+  .actions .cta { padding: 16px 24px; }
+  .more { font-weight: 500; text-underline-offset: 4px; }
+
+  .stage { --h: min(calc(100svh - 120px), 820px); display: flex; align-items: flex-end; gap: 16px; }
+  .player { position: relative; height: var(--h); aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
+  .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+  .player video.on { opacity: 1; pointer-events: auto; }
+  .reelbar { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; display: flex; gap: 8px; }
+  .reelbar button { background: #fff; color: #000; border-radius: 10px; padding: 11px 16px; font-weight: 600; line-height: 1.2; }
+  .reelbar button:hover { background: #000; color: #fff; }
+  .reelbar button:first-child { flex: 1; text-align: center; }
+  .reelbar :focus-visible { outline-color: #000; box-shadow: 0 0 0 6px #fff; }
+
+  .side { width: calc(var(--h) * .31); }
+  .side .brand { font: 400 clamp(24px, 2.2vw, 34px)/1.05 var(--hook); }
+  .side .kind { margin: 4px 0 14px; font-size: 15px; }
+  .side button { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
+  .side img { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+
+  /* One product, six ads */
+  .seed { padding: clamp(72px, 9vw, 136px) var(--gutter); }
+  h2 { font: 400 clamp(25px, 2.5vw, 40px)/1.05 var(--hook); } /* always smaller than the h1 */
+  .seed p.intro { margin-top: 10px; max-width: 56ch; }
+  .six { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 3.4vw, 52px); }
+  .six button { display: block; width: 100%; }
+  .six .frame { display: block; position: relative; border-radius: 12px; overflow: hidden; }
+  .six img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .six .line { display: block; margin-top: 14px; font: 400 clamp(20px, 1.75vw, 26px)/1.08 var(--hook); }
+  .six button:hover .line { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+  .six .fmt { display: block; margin-top: 6px; font-size: 15px; line-height: 1.35; color: #5c5c5c; }
+  .play { position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 9px; background: #000; color: #fff; display: grid; place-items: center; }
+  .play svg { fill: currentColor; width: 13px; height: 13px; margin-left: 2px; }
+
+  .ugc { padding-bottom: 0; }
+  .ugc .six { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 36px; }
+
+  /* Statics: a wall with no gaps, the tenth tile is the contact */
+  .statics h2 { padding: 0 var(--gutter); }
+  .statics h2 small { font: 400 16px/1 var(--body); letter-spacing: 0; color: #5c5c5c; margin-left: .35em; }
+  .wall { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(24px, 2.6vw, 40px); }
+  .wall button { display: block; width: 100%; }
+  .wall button:focus-visible { outline: 4px solid #000; outline-offset: -8px; box-shadow: inset 0 0 0 4px #fff; }
+  .wall img { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  .yours {
+    background: var(--bg); color: var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(16px, 1.7vw, 28px);
+    transition: background-color .5s ease, color .5s ease;
+  }
+  .yours h2 { padding: 0; font-size: clamp(28px, 3.1vw, 54px); line-height: 1; }
+  .yours p { margin-bottom: 14px; text-wrap: balance; }
+  .cta { display: block; background: var(--ink); color: var(--bg); text-decoration: none; text-align: center; font-weight: 600; line-height: 1.25; border-radius: 10px; padding: 14px 12px; transition: background-color .5s ease, color .5s ease; }
+  .cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Viewer */
+  dialog { margin: auto; border: 0; background: none; color: #fff; max-width: 100vw; max-height: 100dvh; overflow: visible; }
+  dialog::backdrop { background: rgb(0 0 0 / .88); }
+  .viewer { display: grid; justify-items: center; gap: 14px; }
+  .viewer .media > * { height: min(calc(100dvh - 110px), 960px); max-width: calc(100vw - 32px); aspect-ratio: 9 / 16; object-fit: contain; border-radius: 14px; background: #000; }
+  .viewer .controls { display: flex; gap: 8px; }
+  .viewer .controls button { background: #fff; color: #000; border-radius: 10px; padding: 10px 18px; font-weight: 600; }
+
+  /* Not enough room for headline, video and static side by side */
+  @media (max-width: 1280px) and (min-width: 761px) { .side { display: none; } }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    .hero { min-height: 0; }
+    .side { display: none; }
+    .stage { --h: min(calc(100svh - 120px), 86vw); }
+    .six, .ugc .six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+  }
+  @media (max-width: 760px) {
+    h1 { font-size: 30px; }
+    h2 { font-size: 23px; }
+    .hero { min-height: 0; padding-bottom: 36px; }
+    .bar { padding: 16px 0; }
+    .stagegrid { display: block; }
+    .pitch { display: contents; }
+    .stage { --h: min(108vw, 68svh); margin: 24px 0 26px; gap: 12px; scroll-margin-top: 12px; }
+    .stagegrid { display: flex; flex-direction: column; align-items: stretch; }
+    .pitch > div { order: 0; }
+    .stage { order: 1; }
+    .side { flex: 1; width: auto; min-width: 0; }
+    .side .brand { font-size: 24px; }
+    .side .kind { font-size: 14px; line-height: 1.3; }
+    .reelbar { left: 10px; right: 10px; bottom: 10px; gap: 6px; }
+    .reelbar button { padding: 12px 10px; font-size: 14px; }
+    /* Swipe through the six */
+    .six { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; scroll-padding-left: var(--gutter); }
+    .six { scrollbar-width: none; }
+    .six li { flex: 0 0 62vw; scroll-snap-align: start; }
+    .six .line { font-size: 24px; }
+    .wall { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
-<script>
-  // Set before first paint so the big title never flashes on /adcreatives/.
-  if (/^\/adcreatives(\/|$)/.test(location.pathname)) document.documentElement.classList.add('solo');
-</script>
 </head>
 <body>
-  <header>
-    <div class="titlerow">
-      <h1>noel.onfilm</h1>
-      <p class="tagline">Film. <br>Images. <br>Automations.</p>
-    </div>
-    <div class="navrow">
-      <a class="home" href="/" aria-label="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-      </a>
-      <nav>
-        <!-- /adcreatives/ is unlisted on purpose: no menu button, reachable by direct link only -->
-        <button data-tab="brand" class="active">Spec Brand Films</button>
-        <button data-tab="real-estate">Real Estate</button>
-        <button data-tab="automations">Automations</button>
-        <button data-tab="passion">Passion Projects</button>
-      </nav>
-      <div class="socials">
-        <a href="https://instagram.com/noel.onfilm" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-    <div class="adhead">
-      <h2>Direct response creative for brands and agencies.</h2>
-      <p>UGC, VSLs, animation and statics, made with a hybrid AI workflow.</p>
-    </div>
-  </header>
 
-  <main>
-    <section id="passion">
-      <div class="row">
-        <div class="card"><video src="/videos/pp1.mp4" poster="/images/pp1-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="/images/pp2-poster.jpg" src="/videos/pp2.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="/images/pp3-poster.jpg" src="/videos/pp3.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="/images/pp4-poster.jpg" src="/videos/pp4.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="/images/pp5-poster.jpg" src="/videos/pp5.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/pp6.mp4" poster="/images/pp6-poster.jpg" controls playsinline preload="none"></video></div>
+<header class="hero" id="hero">
+  <nav class="bar" aria-label="Main">
+    <a href="/">noel.onfilm</a>
+    <div class="links">
+      <a href="https://instagram.com/noel.onfilm" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </nav>
+
+  <div class="stagegrid">
+    <div class="pitch">
+      <div>
+        <h1>Direct response creative for brands and agencies.</h1>
+        <p class="lede">AI UGC, VSLs, animation and static ads.</p>
+        <p class="actions"><a class="cta" href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">Message me on LinkedIn</a> <a class="more" href="#work">See all the ads</a></p>
       </div>
-    </section>
-    <section id="real-estate">
-      <div class="row">
-        <figure><figcaption>Off-Plan Concept Film</figcaption><div class="card"><video src="/videos/re1.mp4" poster="/images/re1-poster.jpg" controls playsinline preload="none"></video></div></figure>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="player" id="player">
+        <video playsinline muted class="on" poster="../images/performance/ugc-wisprflow-poster.jpg"></video>
+        <video playsinline muted></video>
+        <div class="reelbar">
+          <button type="button" id="watch">Watch with sound</button>
+          <button type="button" id="pause">Pause</button>
+        </div>
       </div>
-    </section>
-    <section id="automations">
-      <p class="note">Coming soon.</p>
-    </section>
-    <section id="adcreatives">
-      <div class="row vertical five">
-        <figure><figcaption>AI UGC 1 (SaaS)</figcaption><div class="card"><video src="/videos/performance/ugc-wisprflow.mp4" poster="/images/performance/ugc-wisprflow-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 2 (Product)</figcaption><div class="card"><video src="/videos/performance/ugc-osprey.mp4" poster="/images/performance/ugc-osprey-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 3 (Supplement)</figcaption><div class="card"><video src="/videos/performance/ugc-seed.mp4" poster="/images/performance/ugc-seed-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 4 (Product)</figcaption><div class="card"><video src="/videos/performance/ugc-chomchom.mp4" poster="/images/performance/ugc-chomchom-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 5 (Fintech)</figcaption><div class="card"><video src="/videos/performance/ugc-rocketmoney.mp4" poster="/images/performance/ugc-rocketmoney-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 6 (Skincare)</figcaption><div class="card"><video src="/videos/performance/ugc-kiehls.mp4" poster="/images/performance/ugc-kiehls-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 7 (SaaS)</figcaption><div class="card"><video src="/videos/performance/ugc-duolingo.mp4" poster="/images/performance/ugc-duolingo-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 8 (Clothing)</figcaption><div class="card"><video src="/videos/performance/ugc-uniqlo.mp4" poster="/images/performance/ugc-uniqlo-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI UGC 9 (CPG)</figcaption><div class="card"><video src="/videos/performance/ugc-starbucks.mp4" poster="/images/performance/ugc-starbucks-poster.jpg" controls playsinline preload="none"></video></div></figure>
+      <div class="side">
+        <p class="brand" id="brand">Wispr Flow</p>
+        <p class="kind" id="kind">SaaS</p>
+        <button type="button" id="sidebtn" aria-label="Enlarge the static ad"><img id="sideimg" src="../images/performance/static-wisprflow.webp" alt="" width="1080" height="1920"></button>
       </div>
-      <div class="row vertical">
-        <figure><figcaption>AI Drama Ad</figcaption><div class="card"><video src="/videos/performance/seed-drama.mp4" poster="/images/performance/seed-drama-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>AI Animation Ad</figcaption><div class="card"><video src="/videos/performance/seed-clay.mp4" poster="/images/performance/seed-clay-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>VSL 1</figcaption><div class="card"><video src="/videos/performance/seed-vsl.mp4" poster="/images/performance/seed-vsl-poster.jpg" controls playsinline preload="none"></video></div></figure>
-        <figure><figcaption>VSL 2</figcaption><div class="card"><video src="/videos/performance/seed-vsl2.mp4" poster="/images/performance/seed-vsl2-poster.jpg" controls playsinline preload="none"></video></div></figure>
-      </div>
-      <div class="row vertical">
-        <div class="card"><img src="/images/performance/seed-multivitamin.jpg" alt="Seed DS-01 static ad: your multivitamin doesn’t cover your gut" width="1080" height="1920" loading="lazy"></div>
-        <div class="card"><img src="/images/performance/seed-strains.jpg" alt="Seed DS-01 static ad: 24 probiotic strains in one capsule" width="1080" height="1920" loading="lazy"></div>
-      </div>
-      <p class="note">Spec work. Not commissioned by the brands.</p>
-    </section>
-    <section id="brand" class="active">
-      <div class="row">
-        <div class="card"><video src="/videos/bf1.mp4" poster="/images/bf1-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf4.mp4" poster="/images/bf4-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf5.mp4" poster="/images/bf5-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf9.mp4" poster="/images/bf9-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf7.mp4" poster="/images/bf7-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf8.mp4" poster="/images/bf8-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf3.mp4" poster="/images/bf3-poster.jpg" controls playsinline preload="none"></video></div>
-        <div class="card"><video poster="/images/bf6-poster.jpg" src="/videos/bf6.mp4" controls playsinline preload="none"></video></div>
-        <div class="card"><video src="/videos/bf2.mp4" poster="/images/bf2-poster.jpg" controls playsinline preload="none"></video></div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="seed ugc" id="work">
+    <h2>AI UGC</h2>
+    <ul class="six" id="ugc"></ul>
+  </section>
+
+  <section class="seed">
+    <h2>One product, six ads</h2>
+    <p class="intro">The same probiotic, opened six different ways, so you have real variety to test instead of one idea with new captions.</p>
+    <ul class="six" id="six"></ul>
+  </section>
+
+  <section class="statics">
+    <h2>Static images <small>Done in seconds</small></h2>
+    <ul class="wall" id="wall"></ul>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="Ad viewer">
+  <div class="viewer">
+    <div class="media" id="media"></div>
+    <div class="controls">
+      <button type="button" id="prev">Previous</button>
+      <button type="button" id="next">Next</button>
+      <button type="button" id="close">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
-  const buttons = document.querySelectorAll('nav button');
-  const sections = document.querySelectorAll('section');
-  const tabs = ['adcreatives', 'brand', 'real-estate', 'automations', 'passion'];
-  function currentTab() {
-    const seg = location.pathname.split('/').filter(Boolean)[0];
-    if (tabs.includes(seg)) return seg;
-    const h = location.hash.slice(1);
-    return tabs.includes(h) ? h : 'brand';
+  const V = '../videos/performance/', I = '../images/performance/';
+
+  // line = the first words spoken in the ad. bg / ink = the page colours while it plays.
+  const ads = [
+    { id: 'wisprflow',   brand: 'Wispr Flow',   kind: 'SaaS',       bg: '#dccde8', ink: '#17141a', line: 'Okay, I don’t type anymore.', alt: 'Say it messy. Send it clean.' },
+    { id: 'chomchom',    brand: 'ChomChom',     kind: 'Pet product', bg: '#0a4dff', ink: '#ffffff', line: 'If you have a dog and you think your couch is clean, I have bad news.', alt: 'They shed. You roll.' },
+    { id: 'kiehls',      brand: 'Kiehl’s',      kind: 'Skincare',   bg: '#f0e0a8', ink: '#1c1a14', line: 'I used to skip body lotion after my shower.', alt: 'Dry skin? Go thick.' },
+    { id: 'uniqlo',      brand: 'Uniqlo',       kind: 'Clothing',   bg: '#e00012', ink: '#ffffff', line: 'Before you buy work pants, sit down in them.', alt: 'Dress pants that stretch.' },
+    { id: 'seed',        brand: 'Seed',         kind: 'Supplement', bg: '#cfe59a', ink: '#17360f', line: 'This is the first thing I do in the morning.', alt: '24 probiotic strains in one capsule.', still: 'seed-strains.jpg' },
+    { id: 'rocketmoney', brand: 'Rocket Money', kind: 'Fintech',    bg: '#8c2a70', ink: '#ffffff', line: 'How many subscriptions do you pay for?', alt: 'Still paying for the workout app?' },
+    { id: 'duolingo',    brand: 'Duolingo',     kind: 'App',        bg: '#1cb0f6', ink: '#00202f', line: 'You can read the whole menu in Spanish, but can you order?', alt: '412-day streak. Zero words out loud.' },
+    { id: 'osprey',      brand: 'Osprey',       kind: 'Travel gear', bg: '#47616f', ink: '#ffffff', line: 'Ever found a backpack that fits everything except you?', alt: 'Longer straps. Still 40 liters.' },
+    { id: 'starbucks',   brand: 'Starbucks',    kind: 'Packaged drinks', bg: '#0c5c41', ink: '#ffffff', line: 'Did you forget to start your cold brew last night?', alt: 'One bottle. Five cold brews.' },
+  ];
+  const still = a => I + (a.still || `static-${a.id}.webp`);
+
+  const six = [
+    { line: 'This is the first thing I do in the morning.', fmt: 'AI UGC, morning routine', video: V + 'ugc-seed.mp4', img: I + 'ugc-seed-poster.jpg' },
+    { line: 'Hey, where are you going?', fmt: 'Short drama', video: V + 'seed-drama.mp4', img: I + 'seed-drama-poster.jpg' },
+    { line: 'Bloated again?', fmt: 'Clay animation', video: V + 'seed-clay.mp4', img: I + 'seed-clay-poster.jpg' },
+    { line: 'Tried a probiotic and felt nothing?', fmt: 'VSL, motion graphics', video: V + 'seed-vsl.mp4', img: I + 'seed-vsl-poster.jpg' },
+    { line: 'When did you last poop?', fmt: 'VSL, product footage', video: V + 'seed-vsl2.mp4', img: I + 'seed-vsl2-poster.jpg' },
+    { line: '24 probiotic strains in one capsule.', fmt: 'Static', img: I + 'seed-strains.jpg' },
+  ];
+  const ugc = ads.map(a => ({ line: a.line, fmt: `${a.brand}, ${a.kind.toLowerCase().replace('saas', 'SaaS')}`, video: `${V}ugc-${a.id}.mp4`, img: `${I}ugc-${a.id}-poster.jpg` }));
+  const statics = ads.map(a => ({ img: still(a), line: `${a.brand}: ${a.alt}` }));
+
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Build the lists ---------- */
+  const playIcon = '<span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6L1 12z"/></svg></span>';
+  const cards = list => list.map((s, i) => `<li><button type="button" data-i="${i}"><span class="frame"><img src="${s.img}" alt="" loading="lazy">${s.video ? playIcon : ''}</span><span class="line">${s.line}</span><span class="fmt">${s.fmt}</span></button></li>`).join('');
+  $('ugc').innerHTML = cards(ugc);
+  $('six').innerHTML = cards(six);
+  $('wall').innerHTML = statics.map((s, i) => `<li><button type="button" data-i="${i}"><img src="${s.img}" alt="${s.line}" width="1080" height="1920" loading="lazy"></button></li>`).join('')
+    + `<li class="yours"><h2>Your ad goes here</h2><div><p>Tell me what you sell and who it’s for.</p><a class="cta" href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">Message me on LinkedIn</a></div></li>`;
+
+  /* ---------- Hero player ---------- */
+  // Two stacked videos: the next ad loads in the hidden one, then they swap with no black flash.
+  const player = $('player');
+  const vids = [...player.querySelectorAll('video')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let front = 0, current = 0, token = 0, held = calm, onScreen = true;
+
+  function paint(i) {
+    const a = ads[i];
+    document.documentElement.style.setProperty('--bg', a.bg);
+    document.documentElement.style.setProperty('--ink', a.ink);
+    $('brand').textContent = a.brand;
+    $('kind').textContent = a.kind;
+    $('sideimg').src = still(a);
+    $('sideimg').alt = `${a.brand} static ad: ${a.alt}`;
   }
-  function show(tab) {
-    document.documentElement.classList.toggle('solo', tab === 'adcreatives');
-    buttons.forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
-    sections.forEach(s => {
-      const on = s.id === tab;
-      s.classList.toggle('active', on);
-      if (!on) s.querySelectorAll('video').forEach(v => v.pause());
-    });
+
+  function show(i) {
+    const mine = ++token, a = ads[i], out = vids[front], inn = vids[1 - front];
+    const src = `${V}preview-clips/${a.id}.mp4`;
+    current = i;
+    paint(i);
+    out.pause();
+    if (inn.getAttribute('src') !== src) inn.src = src; else if (inn.currentTime > 0) inn.currentTime = 0;
+    inn.poster = `${I}ugc-${a.id}-poster.jpg`;
+    let done = false;
+    const swap = () => {
+      if (done || mine !== token) return;
+      done = true;
+      inn.classList.add('on'); out.classList.remove('on');
+      front = 1 - front;
+      const n = ads[(i + 1) % ads.length];
+      out.removeAttribute('poster'); out.preload = 'auto'; out.src = `${V}preview-clips/${n.id}.mp4`;
+    };
+    if (inn.readyState >= 2) swap(); else ['loadeddata', 'canplay', 'seeked'].forEach(ev => inn.addEventListener(ev, swap, { once: true }));
+    if (!held && onScreen) inn.play().catch(() => {});
   }
-  buttons.forEach(b => b.addEventListener('click', () => {
-    history.pushState(null, '', '/' + b.dataset.tab + '/');
-    show(b.dataset.tab);
-  }));
-  show(currentTab());
-  addEventListener('popstate', () => show(currentTab()));
-  addEventListener('hashchange', () => show(currentTab()));
-  // Click the video itself to play / pause (the bottom control bar keeps working normally).
-  const CONTROLS_H = 56;
-  const mouseDevice = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  document.querySelectorAll('video').forEach(v => {
-    if (mouseDevice) v.addEventListener('click', e => {
-      if (document.fullscreenElement === v) return;
-      const r = v.getBoundingClientRect();
-      if (e.clientY > r.bottom - CONTROLS_H) return;
-      e.stopPropagation();
-      e.preventDefault();
-      v.paused ? v.play() : v.pause();
-    }, true);
-    v.addEventListener('play', () => {
-      document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
-    });
+
+  vids.forEach(v => v.addEventListener('ended', () => { if (v === vids[front]) show((current + 1) % ads.length); }));
+  vids.forEach(v => v.addEventListener('click', () => open(ugc, current)));
+  const label = () => { $('pause').textContent = held ? 'Play' : 'Pause'; };
+  $('watch').addEventListener('click', () => open(ugc, current));
+  $('pause').addEventListener('click', () => { held = !held; label(); held ? vids[front].pause() : vids[front].play().catch(() => {}); });
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    const v = vids[front];
+    if (!onScreen) v.pause(); else if (!held && !$('viewer').open) v.play().catch(() => {});
+  }, { threshold: 0.1 }).observe(player);
+  label();
+
+  /* ---------- Viewer ---------- */
+  const viewer = $('viewer');
+  let set = six, at = 0;
+  function open(list, i) {
+    set = list; at = (i + list.length) % list.length;
+    const s = set[at];
+    vids[front].pause();
+    $('media').innerHTML = s.video
+      ? `<video src="${s.video}" poster="${s.img}" controls playsinline autoplay></video>`
+      : `<img src="${s.img}" alt="${s.line}">`;
+    if (!viewer.open) viewer.showModal();
+    const v = $('media').querySelector('video');
+    if (v) {
+      v.play().catch(() => {});
+      v.addEventListener('ended', () => { if (at < set.length - 1) open(set, at + 1); }); // roll on to the next ad
+    }
+  }
+  $('six').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(six, +b.dataset.i); });
+  $('ugc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(ugc, +b.dataset.i); });
+  $('wall').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(statics, +b.dataset.i); });
+  $('sidebtn').addEventListener('click', () => open(statics, current));
+  $('prev').addEventListener('click', () => open(set, at - 1));
+  $('next').addEventListener('click', () => open(set, at + 1));
+  $('close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.target.tagName === 'VIDEO') return; // arrows scrub the video there
+    if (e.key === 'ArrowLeft') open(set, at - 1);
+    if (e.key === 'ArrowRight') open(set, at + 1);
   });
+  viewer.addEventListener('close', () => {
+    $('media').innerHTML = '';
+    if (!held && onScreen) vids[front].play().catch(() => {}); // carry on from where the preview paused
+  });
+
+  show(0);
 </script>
 </body>
 </html>
