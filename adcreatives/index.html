@@ -150,6 +150,7 @@
     { id: 'wisprflow',   brand: 'Wispr Flow',   kind: 'SaaS',       line: 'Okay, I don’t type anymore.', alt: 'Say it messy. Send it clean.' },
     { id: 'chomchom',    brand: 'ChomChom',     kind: 'Pet product', line: 'If you have a dog and you think your couch is clean, I have bad news.', alt: 'They shed. You roll.' },
     { id: 'kiehls',      brand: 'Kiehl’s',      kind: 'Skincare',   line: 'I used to skip body lotion after my shower.', alt: 'Dry skin? Go thick.' },
+    { id: 'drift',       brand: 'Drift',        kind: 'Car accessory', line: 'So I found out my car stinks and no one’s ever said anything to me.', videoOnly: true },
     { id: 'uniqlo',      brand: 'Uniqlo',       kind: 'Clothing',   line: 'Before you buy work pants, sit down in them.', alt: 'Dress pants that stretch.' },
     { id: 'seed',        brand: 'Seed',         kind: 'Supplement', line: 'This is the first thing I do in the morning.', alt: '24 probiotic strains in one capsule.', still: 'seed-strains.jpg' },
     { id: 'rocketmoney', brand: 'Rocket Money', kind: 'Fintech',    line: 'How many subscriptions do you pay for?', alt: 'Still paying for the workout app?' },
@@ -168,7 +169,7 @@
     { line: '24 probiotic strains in one capsule.', fmt: 'Static', img: I + 'seed-strains.jpg' },
   ];
   const ugc = ads.map(a => ({ line: a.line, fmt: `${a.brand}, ${a.kind.toLowerCase().replace('saas', 'SaaS')}`, video: `${V}ugc-${a.id}.mp4`, img: `${I}ugc-${a.id}-poster.jpg` }));
-  const statics = ads.map(a => ({ img: still(a), line: `${a.brand}: ${a.alt}` }));
+  const statics = ads.filter(a => !a.videoOnly).map(a => ({ img: still(a), line: `${a.brand}: ${a.alt}` }));
 
   const $ = id => document.getElementById(id);
 
