@@ -27,46 +27,15 @@
   img, video { display: block; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-  /* Hero */
-  .hero {
-    background: var(--bg); color: var(--ink);
-    min-height: 100svh;
-    display: flex; flex-direction: column;
-    padding: 0 var(--gutter) var(--gutter);
-  }
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-weight: 500; }
-  .bar a { text-decoration: none; }
-  .bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .bar .links { display: flex; gap: 24px; }
-
-  .stagegrid {
-    flex: 1;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: clamp(32px, 4vw, 72px); align-items: end;
-  }
-  .pitch { align-self: center; }
-  h1 { font: 400 clamp(30px, min(3.8vw, 8svh), 72px)/1.06 var(--wide); letter-spacing: -.01em; text-wrap: balance; }
-  .lede { text-wrap: balance; margin-top: 20px; font-size: clamp(18px, 1.5vw, 24px); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; font-size: 18px; }
-  .actions .cta { padding: 16px 24px; }
-  .more { font-weight: 500; text-underline-offset: 4px; }
-  .send { text-wrap: balance; margin-top: 16px; font-size: 16px; }
-
-  .stage { --h: min(calc(100svh - 120px), 820px); display: flex; align-items: flex-end; gap: 16px; }
-  .player { position: relative; height: var(--h); aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
-  .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
-  .player video.on { opacity: 1; pointer-events: auto; }
-  .reelbar { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; display: flex; gap: 8px; }
-  .reelbar button { background: #fff; color: #000; border-radius: 10px; padding: 11px 16px; font-weight: 600; line-height: 1.2; }
-  .reelbar button:hover { background: #000; color: #fff; }
-  .reelbar button:first-child { flex: 1; text-align: center; }
-  .reelbar :focus-visible { outline-color: #000; box-shadow: 0 0 0 6px #fff; }
-
-  .side { width: calc(var(--h) * .31); }
-  .side .brand { font: 400 clamp(24px, 2.2vw, 34px)/1.05 var(--hook); }
-  .side .kind { margin: 4px 0 14px; font-size: 15px; }
-  .side button { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
-  .side img { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  /* Slim header: name and contact on top, headline and subline underneath */
+  .top { padding: 0 var(--gutter); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; font-weight: 500; }
+  .bar a:not(.cta) { text-decoration: none; }
+  .bar a:not(.cta):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bar .links { display: flex; align-items: center; gap: 24px; }
+  .bar .cta { padding: 12px 20px; }
+  h1 { font: 400 clamp(26px, 2.8vw, 44px)/1.1 var(--wide); letter-spacing: -.01em; text-wrap: balance; margin-top: clamp(12px, 2vw, 28px); }
+  .lede { text-wrap: balance; margin-top: 12px; font-size: clamp(17px, 1.4vw, 21px); }
 
   /* One product, six ads */
   .seed { padding: clamp(72px, 9vw, 136px) var(--gutter); }
@@ -82,7 +51,7 @@
   .play { position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 9px; background: #000; color: #fff; display: grid; place-items: center; }
   .play svg { fill: currentColor; width: 13px; height: 13px; margin-left: 2px; }
 
-  .ugc { padding-bottom: 0; }
+  .ugc { padding-top: clamp(20px, 2.6vw, 40px); padding-bottom: 0; }
   .ugc .six { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 36px; }
 
   /* Statics: a wall with no gaps, the tenth tile is the contact */
@@ -111,30 +80,15 @@
   .viewer .controls { display: flex; gap: 8px; }
   .viewer .controls button { background: #fff; color: #000; border-radius: 10px; padding: 10px 18px; font-weight: 600; }
 
-  /* Not enough room for headline, video and static side by side */
-  @media (max-width: 1280px) and (min-width: 761px) { .side { display: none; } }
   @media (max-width: 1100px) and (min-width: 761px) {
-    .hero { min-height: 0; }
-    .side { display: none; }
-    .stage { --h: min(calc(100svh - 120px), 86vw); }
     .six, .ugc .six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
   }
   @media (max-width: 760px) {
-    h1 { font-size: 30px; }
     h2 { font-size: 23px; }
-    .hero { min-height: 0; padding-bottom: 36px; }
-    .bar { padding: 16px 0; }
-    .stagegrid { display: block; }
-    .pitch { display: contents; }
-    .stage { --h: min(108vw, 68svh); margin: 24px 0 26px; gap: 12px; scroll-margin-top: 12px; }
-    .stagegrid { display: flex; flex-direction: column; align-items: stretch; }
-    .pitch > div { order: 0; }
-    .stage { order: 1; }
-    .side { flex: 1; width: auto; min-width: 0; }
-    .side .brand { font-size: 24px; }
-    .side .kind { font-size: 14px; line-height: 1.3; }
-    .reelbar { left: 10px; right: 10px; bottom: 10px; gap: 6px; }
-    .reelbar button { padding: 12px 10px; font-size: 14px; }
+    .bar { padding: 14px 0; }
+    .bar .links { gap: 16px; }
+    .bar .cta { padding: 10px 14px; }
+    h1 { font-size: 27px; }
     /* Swipe through the six */
     .six { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; scroll-padding-left: var(--gutter); }
     .six { scrollbar-width: none; }
@@ -147,45 +101,20 @@
 </head>
 <body>
 
-<header class="hero" id="hero">
+<header class="top">
   <nav class="bar" aria-label="Main">
     <a href="/">noel.onfilm</a>
     <div class="links">
       <a href="https://instagram.com/noel.onfilm" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cta" href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">Message me</a>
     </div>
   </nav>
-
-  <div class="stagegrid">
-    <div class="pitch">
-      <div>
-        <h1>Direct response ads for brands and agencies.</h1>
-        <p class="lede">Real footage, AI, or both. Fresh ads to test when your old ones stop working.</p>
-        <p class="actions"><a class="cta" href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">Message me on LinkedIn</a> <a class="more" href="#work">See all the ads</a></p>
-        <p class="send">Send me your angle, or just your product. I’ll take it from there.</p>
-      </div>
-    </div>
-
-    <div class="stage" id="stage">
-      <div class="player" id="player">
-        <video playsinline muted class="on" poster="../images/performance/ugc-wisprflow-poster.jpg"></video>
-        <video playsinline muted></video>
-        <div class="reelbar">
-          <button type="button" id="watch">Watch with sound</button>
-          <button type="button" id="pause">Pause</button>
-        </div>
-      </div>
-      <div class="side">
-        <p class="brand" id="brand">Wispr Flow</p>
-        <p class="kind" id="kind">SaaS</p>
-        <button type="button" id="sidebtn" aria-label="Enlarge the static ad"><img id="sideimg" src="../images/performance/static-wisprflow.webp" alt="" width="1080" height="1920"></button>
-      </div>
-    </div>
-  </div>
+  <h1>Direct response ads for brands and agencies.</h1>
+  <p class="lede">Real footage, AI, or both. Fresh ads to test when your old ones stop working.</p>
 </header>
 
 <main>
-  <section class="seed ugc" id="work">
+  <section class="seed ugc">
     <h2>AI UGC</h2>
     <ul class="six" id="ugc"></ul>
   </section>
@@ -251,63 +180,12 @@
   $('wall').innerHTML = statics.map((s, i) => `<li><button type="button" data-i="${i}"><img src="${s.img}" alt="${s.line}" width="1080" height="1920" loading="lazy"></button></li>`).join('')
     + `<li class="yours"><h2>Your ad goes here</h2><div><p>Tell me what you sell and who it’s for.</p><a class="cta" href="https://www.linkedin.com/in/noelonfilm/" target="_blank" rel="noopener">Message me on LinkedIn</a></div></li>`;
 
-  /* ---------- Hero player ---------- */
-  // Two stacked videos: the next ad loads in the hidden one, then they swap with no black flash.
-  const player = $('player');
-  const vids = [...player.querySelectorAll('video')];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let front = 0, current = 0, token = 0, held = calm, onScreen = true;
-  const nextStill = new Image(); // fetches the next static before it is needed
-
-  function paint(i) {
-    const a = ads[i];
-    $('brand').textContent = a.brand;
-    $('kind').textContent = a.kind;
-    $('sideimg').src = still(a);
-    $('sideimg').alt = `${a.brand} static ad: ${a.alt}`;
-  }
-
-  function show(i) {
-    const mine = ++token, a = ads[i], out = vids[front], inn = vids[1 - front];
-    const src = `${V}preview-clips/${a.id}.mp4`;
-    current = i;
-    out.pause();
-    if (inn.getAttribute('src') !== src) inn.src = src; else if (inn.currentTime > 0) inn.currentTime = 0;
-    inn.poster = `${I}ugc-${a.id}-poster.jpg`;
-    let done = false;
-    const swap = () => {
-      if (done || mine !== token) return;
-      done = true;
-      inn.classList.add('on'); out.classList.remove('on');
-      front = 1 - front;
-      paint(i);
-      const n = ads[(i + 1) % ads.length];
-      out.removeAttribute('poster'); out.preload = 'auto'; out.src = `${V}preview-clips/${n.id}.mp4`;
-      nextStill.src = still(n);
-    };
-    if (inn.readyState >= 2) swap(); else ['loadeddata', 'canplay', 'seeked'].forEach(ev => inn.addEventListener(ev, swap, { once: true }));
-    if (!held && onScreen) inn.play().catch(() => {});
-  }
-
-  vids.forEach(v => v.addEventListener('ended', () => { if (v === vids[front]) show((current + 1) % ads.length); }));
-  vids.forEach(v => v.addEventListener('click', () => open(ugc, current)));
-  const label = () => { $('pause').textContent = held ? 'Play' : 'Pause'; };
-  $('watch').addEventListener('click', () => open(ugc, current));
-  $('pause').addEventListener('click', () => { held = !held; label(); held ? vids[front].pause() : vids[front].play().catch(() => {}); });
-  new IntersectionObserver(([e]) => {
-    onScreen = e.isIntersecting;
-    const v = vids[front];
-    if (!onScreen) v.pause(); else if (!held && !$('viewer').open) v.play().catch(() => {});
-  }, { threshold: 0.1 }).observe(player);
-  label();
-
   /* ---------- Viewer ---------- */
   const viewer = $('viewer');
   let set = six, at = 0;
   function open(list, i) {
     set = list; at = (i + list.length) % list.length;
     const s = set[at];
-    vids[front].pause();
     $('media').innerHTML = s.video
       ? `<video src="${s.video}" poster="${s.img}" controls playsinline autoplay></video>`
       : `<img src="${s.img}" alt="${s.line}">`;
@@ -321,7 +199,6 @@
   $('six').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(six, +b.dataset.i); });
   $('ugc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(ugc, +b.dataset.i); });
   $('wall').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(statics, +b.dataset.i); });
-  $('sidebtn').addEventListener('click', () => open(statics, current));
   $('prev').addEventListener('click', () => open(set, at - 1));
   $('next').addEventListener('click', () => open(set, at + 1));
   $('close').addEventListener('click', () => viewer.close());
@@ -331,12 +208,7 @@
     if (e.key === 'ArrowLeft') open(set, at - 1);
     if (e.key === 'ArrowRight') open(set, at + 1);
   });
-  viewer.addEventListener('close', () => {
-    $('media').innerHTML = '';
-    if (!held && onScreen) vids[front].play().catch(() => {}); // carry on from where the preview paused
-  });
-
-  show(0);
+  viewer.addEventListener('close', () => { $('media').innerHTML = ''; });
 </script>
 </body>
 </html>
