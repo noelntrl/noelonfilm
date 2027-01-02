@@ -10,10 +10,10 @@
 <style>
   /*
     The page is built around the thing media buyers judge first: the opening line.
-    --bg / --ink follow whichever brand is playing. Everything below the hero stays plain white.
+    --bg is a warm paper white used across the whole page, so the ads supply the colour.
   */
   :root {
-    --bg: #dccde8;
+    --bg: #f5f1e8;
     --ink: #17141a;
     --gutter: clamp(20px, 2.8vw, 44px);
     --body: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
@@ -21,7 +21,7 @@
     --wide: "Special Gothic Expanded One", "Arial Black", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #fff; color: #000; font: 400 17px/1.45 var(--body); overflow-x: hidden; }
+  body { background: var(--bg); color: #000; font: 400 17px/1.45 var(--body); overflow-x: hidden; }
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
   img, video { display: block; }
@@ -33,7 +33,6 @@
     min-height: 100svh;
     display: flex; flex-direction: column;
     padding: 0 var(--gutter) var(--gutter);
-    transition: background-color .5s ease, color .5s ease;
   }
   .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-weight: 500; }
   .bar a { text-decoration: none; }
@@ -94,14 +93,14 @@
   .wall button:focus-visible { outline: 4px solid #000; outline-offset: -8px; box-shadow: inset 0 0 0 4px #fff; }
   .wall img { width: 100%; height: auto; aspect-ratio: 9 / 16; }
   .yours {
-    background: var(--bg); color: var(--ink);
+    background: var(--ink); color: var(--bg);
     display: flex; flex-direction: column; justify-content: space-between;
     padding: clamp(16px, 1.7vw, 28px);
-    transition: background-color .5s ease, color .5s ease;
   }
   .yours h2 { padding: 0; font-size: clamp(28px, 3.1vw, 54px); line-height: 1; }
   .yours p { margin-bottom: 14px; text-wrap: balance; }
-  .cta { display: block; background: var(--ink); color: var(--bg); text-decoration: none; text-align: center; font-weight: 600; line-height: 1.25; border-radius: 10px; padding: 14px 12px; transition: background-color .5s ease, color .5s ease; }
+  .cta { display: block; background: var(--ink); color: var(--bg); text-decoration: none; text-align: center; font-weight: 600; line-height: 1.25; border-radius: 10px; padding: 14px 12px; }
+  .yours .cta { background: var(--bg); color: var(--ink); }
   .cta:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   /* Viewer */
@@ -217,17 +216,17 @@
 <script>
   const V = '../videos/performance/', I = '../images/performance/';
 
-  // line = the first words spoken in the ad. bg / ink = the page colours while it plays.
+  // line = the first words spoken in the ad. 
   const ads = [
-    { id: 'wisprflow',   brand: 'Wispr Flow',   kind: 'SaaS',       bg: '#dccde8', ink: '#17141a', line: 'Okay, I don’t type anymore.', alt: 'Say it messy. Send it clean.' },
-    { id: 'chomchom',    brand: 'ChomChom',     kind: 'Pet product', bg: '#0a4dff', ink: '#ffffff', line: 'If you have a dog and you think your couch is clean, I have bad news.', alt: 'They shed. You roll.' },
-    { id: 'kiehls',      brand: 'Kiehl’s',      kind: 'Skincare',   bg: '#f0e0a8', ink: '#1c1a14', line: 'I used to skip body lotion after my shower.', alt: 'Dry skin? Go thick.' },
-    { id: 'uniqlo',      brand: 'Uniqlo',       kind: 'Clothing',   bg: '#e00012', ink: '#ffffff', line: 'Before you buy work pants, sit down in them.', alt: 'Dress pants that stretch.' },
-    { id: 'seed',        brand: 'Seed',         kind: 'Supplement', bg: '#cfe59a', ink: '#17360f', line: 'This is the first thing I do in the morning.', alt: '24 probiotic strains in one capsule.', still: 'seed-strains.jpg' },
-    { id: 'rocketmoney', brand: 'Rocket Money', kind: 'Fintech',    bg: '#8c2a70', ink: '#ffffff', line: 'How many subscriptions do you pay for?', alt: 'Still paying for the workout app?' },
-    { id: 'duolingo',    brand: 'Duolingo',     kind: 'App',        bg: '#1cb0f6', ink: '#00202f', line: 'You can read the whole menu in Spanish, but can you order?', alt: '412-day streak. Zero words out loud.' },
-    { id: 'osprey',      brand: 'Osprey',       kind: 'Travel gear', bg: '#47616f', ink: '#ffffff', line: 'Ever found a backpack that fits everything except you?', alt: 'Longer straps. Still 40 liters.' },
-    { id: 'starbucks',   brand: 'Starbucks',    kind: 'Packaged drinks', bg: '#0c5c41', ink: '#ffffff', line: 'Did you forget to start your cold brew last night?', alt: 'One bottle. Five cold brews.' },
+    { id: 'wisprflow',   brand: 'Wispr Flow',   kind: 'SaaS',       line: 'Okay, I don’t type anymore.', alt: 'Say it messy. Send it clean.' },
+    { id: 'chomchom',    brand: 'ChomChom',     kind: 'Pet product', line: 'If you have a dog and you think your couch is clean, I have bad news.', alt: 'They shed. You roll.' },
+    { id: 'kiehls',      brand: 'Kiehl’s',      kind: 'Skincare',   line: 'I used to skip body lotion after my shower.', alt: 'Dry skin? Go thick.' },
+    { id: 'uniqlo',      brand: 'Uniqlo',       kind: 'Clothing',   line: 'Before you buy work pants, sit down in them.', alt: 'Dress pants that stretch.' },
+    { id: 'seed',        brand: 'Seed',         kind: 'Supplement', line: 'This is the first thing I do in the morning.', alt: '24 probiotic strains in one capsule.', still: 'seed-strains.jpg' },
+    { id: 'rocketmoney', brand: 'Rocket Money', kind: 'Fintech',    line: 'How many subscriptions do you pay for?', alt: 'Still paying for the workout app?' },
+    { id: 'duolingo',    brand: 'Duolingo',     kind: 'App',        line: 'You can read the whole menu in Spanish, but can you order?', alt: '412-day streak. Zero words out loud.' },
+    { id: 'osprey',      brand: 'Osprey',       kind: 'Travel gear', line: 'Ever found a backpack that fits everything except you?', alt: 'Longer straps. Still 40 liters.' },
+    { id: 'starbucks',   brand: 'Starbucks',    kind: 'Packaged drinks', line: 'Did you forget to start your cold brew last night?', alt: 'One bottle. Five cold brews.' },
   ];
   const still = a => I + (a.still || `static-${a.id}.webp`);
 
@@ -258,11 +257,10 @@
   const vids = [...player.querySelectorAll('video')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let front = 0, current = 0, token = 0, held = calm, onScreen = true;
+  const nextStill = new Image(); // fetches the next static before it is needed
 
   function paint(i) {
     const a = ads[i];
-    document.documentElement.style.setProperty('--bg', a.bg);
-    document.documentElement.style.setProperty('--ink', a.ink);
     $('brand').textContent = a.brand;
     $('kind').textContent = a.kind;
     $('sideimg').src = still(a);
@@ -273,7 +271,6 @@
     const mine = ++token, a = ads[i], out = vids[front], inn = vids[1 - front];
     const src = `${V}preview-clips/${a.id}.mp4`;
     current = i;
-    paint(i);
     out.pause();
     if (inn.getAttribute('src') !== src) inn.src = src; else if (inn.currentTime > 0) inn.currentTime = 0;
     inn.poster = `${I}ugc-${a.id}-poster.jpg`;
@@ -283,8 +280,10 @@
       done = true;
       inn.classList.add('on'); out.classList.remove('on');
       front = 1 - front;
+      paint(i);
       const n = ads[(i + 1) % ads.length];
       out.removeAttribute('poster'); out.preload = 'auto'; out.src = `${V}preview-clips/${n.id}.mp4`;
+      nextStill.src = still(n);
     };
     if (inn.readyState >= 2) swap(); else ['loadeddata', 'canplay', 'seeked'].forEach(ev => inn.addEventListener(ev, swap, { once: true }));
     if (!held && onScreen) inn.play().catch(() => {});
